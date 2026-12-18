@@ -297,18 +297,13 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1180px) {
-    .nav { display: none; }
-    .nav.open {
-      display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0;
-      background: var(--green-900); padding: 12px var(--pad) 20px; border-bottom: 1px solid var(--green-line);
-    }
-    .nav.open a { padding: 12px 8px; font-size: 16px; }
     .menu-btn { display: grid; place-items: center; }
     .site-header .btn-sm { display: none; }
   }
   @media (max-width: 900px) {
-    .hero .wrap { grid-template-columns: 1fr; min-height: 0; max-height: none; padding-top: 56px; gap: 40px; }
-    .seal { width: min(360px, 80%); }
+    .hero .wrap { grid-template-columns: 1fr; min-height: 0; }
+    .hero h1 { max-width: 18ch; }
+    .hero-sub, .hero-legal { max-width: 36rem; }
     .section-head, .practices, .about-grid, .vm, .activities, .contact-grid { grid-template-columns: 1fr; }
     .section-head { gap: 16px; }
     .about-grid, .contact-grid { gap: 40px; }
@@ -423,6 +418,85 @@
     .stamp.rect { width: 112px; height: 72px; }
     .hero-waves { display: none; }
   }
+
+  /* =========================================================
+     Small screens
+     ========================================================= */
+  .nav-mail { display: none; }
+  .menu-btn svg path { transition: transform 300ms var(--ease), opacity 200ms var(--ease); transform-box: fill-box; transform-origin: center; }
+  .menu-btn[aria-expanded="true"] .l1 { transform: translateY(5px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .l2 { opacity: 0; }
+  .menu-btn[aria-expanded="true"] .l3 { transform: translateY(-5px) rotate(-45deg); }
+  .scrim { position: fixed; inset: 68px 0 0; background: rgba(5, 20, 16, 0.55); opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease); z-index: 40; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+
+  @media (max-width: 1180px) {
+    .nav, .nav.open {
+      display: flex; flex-direction: column; gap: 0;
+      position: absolute; top: 68px; left: 0; right: 0; margin: 0;
+      background: var(--green-900); padding: 8px var(--pad) 24px;
+      border-bottom: 1px solid var(--green-line);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.3);
+      opacity: 0; transform: translateY(-8px); visibility: hidden;
+      transition: opacity 260ms var(--ease), transform 260ms var(--ease), visibility 0s linear 260ms;
+    }
+    .nav.open { opacity: 1; transform: none; visibility: visible; transition: opacity 260ms var(--ease), transform 260ms var(--ease), visibility 0s; }
+    .nav a { padding: 14px 4px; font-size: 17px; border-radius: 0; border-bottom: 1px solid var(--green-line); }
+    .nav a:hover { background: none; }
+    .nav a.active { color: var(--gilt); }
+    .nav .nav-mail { display: block; border-bottom: 0; margin-top: 12px; color: var(--gilt); font-size: 15px; }
+    .nav-ind { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    /* Hero: the seal rises from the bottom edge like a coin, instead of a separate block */
+    .hero .wrap { padding-top: 48px; padding-bottom: 0; gap: 32px; }
+    .hero-legal { margin-top: 40px; }
+    .seal { width: min(400px, 92vw); margin-bottom: max(-150px, -36vw); }
+    .practice .more { padding-top: 28px; }
+    .link { display: inline-block; padding: 10px 0; background-position: 0 calc(100% - 8px); text-decoration-thickness: 1px; }
+    footer nav a { display: inline-block; padding: 10px 0; }
+  }
+
+  @media (max-width: 600px) {
+    .site-header .wrap { height: 60px; gap: 16px; }
+    .nav, .nav.open { top: 60px; max-height: calc(100svh - 60px); overflow-y: auto; }
+    .scrim { inset: 60px 0 0; }
+    .brand-mark { font-size: 16px; padding: 7px 9px; }
+    .hero h1 { font-size: clamp(32px, 9.4vw, 38px); }
+    .hero .wrap { padding-top: 40px; }
+    .hero-actions { margin-top: 32px; }
+    .hero-legal { font-size: 12px; line-height: 18px; margin-top: 32px; }
+    .section { padding: 64px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-head p { font-size: 16px; line-height: 26px; }
+    .practice { border-radius: 14px; }
+    .practice h3 { font-size: 21px; }
+    .stamps { gap: 10px; flex-wrap: nowrap; margin-top: 28px; }
+    .stamp { width: 84px; height: 84px; }
+    .stamp.rect { width: 104px; height: 68px; }
+    .steps li { grid-template-columns: 32px 1fr; gap: 14px; }
+    .steps-rail { left: 16px; }
+    .register summary { padding: 18px 0; }
+    .register summary h3 { font-size: 17px; }
+    .register summary p { font-size: 14px; line-height: 22px; }
+    .register .toggle { width: 40px; height: 40px; }
+    .register summary, .register .body { grid-template-columns: 1fr 40px; }
+    .about-grid h2, .section-head h2, .contact h2 { font-size: 28px; }
+    .prose p { font-size: 16px; line-height: 27px; }
+    .vm { margin-top: 40px; gap: 32px; }
+    .principles { margin-top: 40px; gap: 20px; }
+    .note { padding: 24px; }
+    .email-big { font-size: 22px; padding: 6px 0 10px; }
+    form { padding: 20px; }
+    .field input, .field select, .field textarea { font-size: 16px; padding: 12px; }
+    .form-foot .btn { width: 100%; height: 48px; }
+    footer .wrap { flex-direction: column; }
+  }
+  @media (max-width: 360px) {
+    .stamp { width: 74px; height: 74px; }
+    .stamp.rect { width: 92px; height: 60px; }
+  }
 </style>
 </head>
 <body>
@@ -442,10 +516,11 @@
       <a href="#activities">Activities</a>
       <a href="#vision">Vision</a>
       <a href="#contact">Contact</a>
+      <a class="nav-mail" href="mailto:info.gcapvt@gmail.com">info.gcapvt@gmail.com</a>
     </nav>
     <a class="btn btn-gilt btn-sm" href="mailto:info.gcapvt@gmail.com">Email us</a>
     <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
     </button>
   </div>
 </header>
@@ -679,11 +754,20 @@
 
   // ----- Mobile menu -----
   const btn = document.querySelector(".menu-btn"), nav = document.getElementById("nav");
-  btn.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+  const scrim = document.createElement("div"); scrim.className = "scrim"; document.body.appendChild(scrim);
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    scrim.classList.toggle("on", open);
     btn.setAttribute("aria-expanded", open);
-  });
-  nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", false); } });
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.style.overflow = open ? "hidden" : "";
+    if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
+  }
+  btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  scrim.addEventListener("click", () => setMenu(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); } });
+  nav.addEventListener("click", e => { if (e.target.tagName === "A") setMenu(false); });
+  matchMedia("(min-width: 1181px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
 
   // ----- Guilloche rosette, drawn like the security pattern on a passport -----
   (function () {
@@ -747,7 +831,7 @@
     // Smooth inertial scroll
     let lenis = null;
     if (!reduce && window.Lenis) {
-      lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 4), anchors: { offset: -72 } });
+      lenis = window.__lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 4), anchors: { offset: -72 } });
       const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
       requestAnimationFrame(raf);
     } else {
