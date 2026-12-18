@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCO | Global Consultancy Optoins (SMC-Private) Limited</title>
+<meta name="description" content="GCO is a diversified business and consultancy organisation: immigration and global consultancy, government tenders and EPADS procurement, solar energy, trade, construction, IT, training, staffing and more.">
+<meta name="theme-color" content="#123d31">
+<link rel="canonical" href="https://www.example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GCO | Empowering Global Dreams">
+<meta property="og:description" content="Beyond Consultancy. Across Industries. Building Global Opportunities.">
+<meta property="og:site_name" content="GCO">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Global Consultancy Optoins (SMC-Private) Limited",
+  "alternateName": "GCO",
+  "slogan": "Empowering Global Dreams",
+  "email": "info.gcapvt@gmail.com",
+  "description": "A diversified multi-sector business and consultancy organisation."
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Passport green and gilt, on document paper */
+    --green-900: #0b2a22;
+    --green-800: #123d31;
+    --green-700: #1a4d3f;
+    --green-line: rgba(233, 226, 200, 0.14);
+    --gilt: #c9a85c;
+    --gilt-ink: #7a5c1e;       /* gilt dark enough to read on paper */
+    --paper: #f3f4ef;
+    --sheet: #ffffff;
+    --raised: #e9ebe4;
+    --ink: #15201b;
+    --ink-2: #47534d;
+    --ink-3: #66716b;
+    --line: rgba(21, 32, 27, 0.1);
+    --on-green: #eef0e8;
+    --on-green-2: #b9c6bd;
+
+    --display: "Archivo", "Arial Narrow", sans-serif;
+    --body: "Public Sans", system-ui, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --wrap: 1200px;
+    --pad: clamp(20px, 4vw, 40px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; font-stretch: 125%; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+
+  :focus-visible { outline: 2px solid var(--gilt); outline-offset: 3px; border-radius: 4px; }
+
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 16px; z-index: 100; background: var(--sheet); padding: 8px 12px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--green-900);
+    border-bottom: 1px solid var(--green-line);
+    color: var(--on-green);
+  }
+  .site-header .wrap { display: flex; align-items: center; gap: 32px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  /* Replace .brand-mark with the approved GCO logo file: <img src="assets/gco-logo.svg" alt="GCO" height="36"> */
+  .brand-mark {
+    font-family: var(--display); font-stretch: 125%; font-weight: 600;
+    font-size: 18px; letter-spacing: 0.02em; line-height: 1;
+    padding: 8px 10px; border: 1px solid var(--gilt); border-radius: 6px; color: var(--gilt);
+  }
+  .brand-name { font-size: 13px; line-height: 16px; color: var(--on-green-2); max-width: 180px; }
+  .nav { display: flex; gap: 4px; margin-left: auto; }
+  .nav a {
+    font-size: 14px; text-decoration: none; color: var(--on-green-2);
+    padding: 8px 10px; border-radius: 8px; white-space: nowrap;
+    transition: color 150ms var(--ease), background-color 150ms var(--ease);
+  }
+  .nav a:hover { color: var(--on-green); background: rgba(255,255,255,0.06); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 44px; padding: 0 20px; border-radius: 8px;
+    font: 500 15px/1 var(--body); text-decoration: none; cursor: pointer; border: 0; white-space: nowrap;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-gilt { background: var(--gilt); color: var(--green-900); }
+  .btn-gilt:hover { background: #d6b76c; }
+  .btn-ghost { background: transparent; color: var(--on-green); border: 1px solid rgba(238,240,232,0.28); }
+  .btn-ghost:hover { border-color: var(--on-green); }
+  .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
+  .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--green-line); color: var(--on-green); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; }
+
+  /* ---------- Hero: the passport cover ---------- */
+  .hero {
+    background: var(--green-800);
+    color: var(--on-green);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero .wrap {
+    display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 48px;
+    min-height: min(calc(100svh - 68px), 820px);
+    padding-top: 64px; padding-bottom: 64px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 4.6vw, 60px);
+    line-height: 1.06; letter-spacing: -0.02em;
+    max-width: 14ch;
+  }
+  .hero-sub { margin-top: 24px; font-size: 19px; line-height: 30px; color: var(--on-green-2); max-width: 34rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .hero-legal {
+    margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--green-line);
+    font-size: 13px; line-height: 20px; color: var(--on-green-2); max-width: 34rem;
+  }
+  .hero-legal strong { color: var(--on-green); font-weight: 500; }
+
+  .seal { position: relative; justify-self: center; width: min(520px, 100%); aspect-ratio: 1; }
+  .seal svg { width: 100%; height: 100%; overflow: visible; }
+  .seal .rose path { fill: none; stroke: var(--gilt); stroke-width: 0.5; }
+  .seal .ring { fill: none; stroke: var(--gilt); }
+  .seal text { fill: var(--gilt); font-family: var(--display); font-stretch: 125%; font-size: 15px; letter-spacing: 0.32em; }
+  .seal .core { font-family: var(--display); font-stretch: 125%; font-weight: 600; font-size: 46px; fill: var(--gilt); letter-spacing: 0.04em; }
+  .seal .core-sub { font-family: var(--body); font-size: 11px; letter-spacing: 0.08em; fill: var(--on-green-2); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .seal .rose path { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 2.4s var(--ease) forwards; animation-delay: var(--d, 0s); }
+    .seal .fade { opacity: 0; animation: fade 600ms var(--ease) 1.4s forwards; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+
+  /* ---------- Sections ---------- */
+  .section { padding: clamp(72px, 10vw, 120px) 0; }
+  .section-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+  .section-head h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -0.02em; }
+  .section-head p { color: var(--ink-2); font-size: 17px; line-height: 28px; max-width: 38rem; }
+
+  /* ---------- Priority practices ---------- */
+  .practices { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
+  .practice {
+    background: var(--sheet); border: 1px solid var(--line); border-radius: 16px;
+    padding: clamp(24px, 3vw, 40px);
+    display: flex; flex-direction: column;
+  }
+  .practice h3 { font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+  .practice .lead { margin-top: 12px; color: var(--ink-2); }
+  .practice .tag { font-size: 13px; color: var(--gilt-ink); margin-bottom: 16px; font-weight: 500; }
+  .ticks { margin-top: 28px; display: grid; gap: 12px; }
+  .ticks li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; font-size: 15px; line-height: 24px; }
+  .ticks svg { margin-top: 3px; color: var(--gilt-ink); }
+  .practice .more { margin-top: auto; padding-top: 32px; }
+  .link { color: var(--green-800); font-weight: 500; text-decoration: underline; text-decoration-color: var(--gilt); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color 150ms var(--ease); }
+  .link:hover { text-decoration-color: var(--green-800); }
+
+  .practice-tenders { background: var(--green-800); color: var(--on-green); border-color: transparent; }
+  .practice-tenders .lead { color: var(--on-green-2); }
+  .practice-tenders .tag { color: var(--gilt); }
+  .practice-tenders .link { color: var(--on-green); }
+  .steps { margin-top: 28px; counter-reset: step; display: grid; gap: 0; }
+  .steps li {
+    counter-increment: step;
+    display: grid; grid-template-columns: 40px 1fr; gap: 16px;
+    padding: 16px 0; border-top: 1px solid var(--green-line);
+  }
+  .steps li:last-child { border-bottom: 1px solid var(--green-line); }
+  .steps li::before {
+    content: counter(step);
+    font-family: var(--display); font-stretch: 125%; font-size: 15px; color: var(--gilt);
+    width: 32px; height: 32px; border: 1px solid rgba(201,168,92,0.5); border-radius: 50%;
+    display: grid; place-items: center; font-variant-numeric: tabular-nums;
+  }
+  .steps b { display: block; font-weight: 500; color: var(--on-green); }
+  .steps span { font-size: 14px; line-height: 22px; color: var(--on-green-2); }
+
+  /* ---------- Sector register ---------- */
+  .register { border-top: 1px solid var(--ink); }
+  .register details { border-bottom: 1px solid var(--line); }
+  .register summary {
+    list-style: none; cursor: pointer;
+    display: grid; grid-template-columns: minmax(220px, 1fr) 1.4fr 32px; gap: 32px; align-items: center;
+    padding: 24px 0;
+  }
+  .register summary::-webkit-details-marker { display: none; }
+  .register summary h3 { font-size: 19px; line-height: 1.25; font-stretch: 112%; }
+  .register summary p { color: var(--ink-2); font-size: 15px; line-height: 24px; }
+  .register .toggle {
+    width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line);
+    display: grid; place-items: center; color: var(--ink-2);
+    transition: background-color 150ms var(--ease), transform 200ms var(--ease);
+  }
+  .register summary:hover .toggle { background: var(--raised); }
+  .register details[open] .toggle { transform: rotate(45deg); }
+  .register .body {
+    display: grid; grid-template-columns: minmax(220px, 1fr) 1.4fr 32px; gap: 32px;
+    padding: 0 0 28px;
+  }
+  .register .body ul { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+  .register .body li { font-size: 15px; line-height: 24px; padding-left: 16px; position: relative; color: var(--ink); }
+  .register .body li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 1px; background: var(--gilt-ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .register details[open] .body { animation: open 260ms var(--ease); }
+  }
+  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+
+  /* ---------- About / vision ---------- */
+  .about { background: var(--sheet); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .about-grid h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -0.02em; max-width: 16ch; }
+  .prose p { font-size: 17px; line-height: 29px; color: var(--ink-2); max-width: 38rem; }
+  .prose p + p { margin-top: 16px; }
+  .vm { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; }
+  .vm article { border-top: 2px solid var(--green-800); padding-top: 20px; }
+  .vm h3 { font-size: 20px; line-height: 1.25; }
+  .vm p { margin-top: 12px; color: var(--ink-2); font-size: 16px; line-height: 27px; }
+  .principles { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .principles li { font-size: 15px; line-height: 24px; color: var(--ink-2); }
+  .principles b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+
+  /* ---------- Activities ---------- */
+  .activities { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; }
+  .act-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .act-list li { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .act-list b { font-weight: 500; }
+  .act-list span { color: var(--ink-2); font-size: 15px; line-height: 24px; }
+  .note {
+    background: var(--raised); border-radius: 16px; padding: 32px;
+    align-self: start;
+  }
+  .note h3 { font-size: 18px; line-height: 1.3; }
+  .note p { margin-top: 12px; color: var(--ink-2); font-size: 15px; line-height: 25px; }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--green-900); color: var(--on-green); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -0.02em; }
+  .contact .intro { margin-top: 16px; color: var(--on-green-2); font-size: 17px; line-height: 28px; max-width: 30rem; }
+  .email-big {
+    display: inline-block; margin-top: 40px;
+    font-family: var(--display); font-stretch: 112%; font-weight: 500;
+    font-size: clamp(22px, 3vw, 36px); line-height: 1.2; color: var(--gilt);
+    text-decoration: none; border-bottom: 1px solid rgba(201,168,92,0.4); padding-bottom: 6px;
+    word-break: break-all;
+    transition: border-color 150ms var(--ease);
+  }
+  .email-big:hover { border-color: var(--gilt); }
+  .contact-hint { margin-top: 16px; font-size: 14px; color: var(--on-green-2); }
+
+  form { background: var(--green-800); border: 1px solid var(--green-line); border-radius: 16px; padding: clamp(24px, 3vw, 32px); display: grid; gap: 20px; }
+  .field { display: grid; gap: 8px; }
+  .field label { font-size: 14px; font-weight: 500; }
+  .field input, .field select, .field textarea {
+    font: 400 15px/22px var(--body); color: var(--on-green);
+    background: var(--green-900); border: 1px solid var(--green-line); border-radius: 8px;
+    padding: 10px 12px; width: 100%;
+    transition: border-color 150ms var(--ease);
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(233,226,200,0.3); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gilt); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .form-foot small { font-size: 13px; color: var(--on-green-2); }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--green-900); color: var(--on-green-2); border-top: 1px solid var(--green-line); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 32px; padding-bottom: 32px; }
+  footer strong { color: var(--on-green); font-weight: 500; }
+  footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--on-green); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1180px) {
+    .nav { display: none; }
+    .nav.open {
+      display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0;
+      background: var(--green-900); padding: 12px var(--pad) 20px; border-bottom: 1px solid var(--green-line);
+    }
+    .nav.open a { padding: 12px 8px; font-size: 16px; }
+    .menu-btn { display: grid; place-items: center; }
+    .site-header .btn-sm { display: none; }
+  }
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; min-height: 0; max-height: none; padding-top: 56px; gap: 40px; }
+    .seal { width: min(360px, 80%); }
+    .section-head, .practices, .about-grid, .vm, .activities, .contact-grid { grid-template-columns: 1fr; }
+    .section-head { gap: 16px; }
+    .about-grid, .contact-grid { gap: 40px; }
+    .principles { grid-template-columns: 1fr 1fr; }
+    .register summary, .register .body { grid-template-columns: 1fr 32px; gap: 8px 16px; }
+    .register summary p { grid-column: 1; grid-row: 2; }
+    .register summary .toggle { grid-column: 2; grid-row: 1 / span 2; }
+    .register .body ul { grid-column: 1; }
+  }
+  @media (max-width: 600px) {
+    .brand-name { display: none; }
+    .hero h1 { font-size: 36px; }
+    .hero-sub { font-size: 17px; line-height: 27px; }
+    .hero-actions .btn { flex: 1 1 100%; }
+    .principles, .register .body ul, .two { grid-template-columns: 1fr; }
+    .act-list li { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="GCO home">
+      <span class="brand-mark">GCO</span>
+      <span class="brand-name">Global Consultancy Optoins (SMC-Private) Limited</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#sectors">Sectors</a>
+      <a href="#immigration">Immigration</a>
+      <a href="#tenders">Tenders</a>
+      <a href="#activities">Activities</a>
+      <a href="#vision">Vision</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-gilt btn-sm" href="mailto:info.gcapvt@gmail.com">Email us</a>
+    <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>Consultancy for people going abroad and for organisations bidding at home</h1>
+        <p class="hero-sub">GCO advises on immigration and global opportunities, prepares government tenders through EPADS, and works across ten more sectors, from solar energy to trade and construction.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gilt" href="#immigration">Immigration services</a>
+          <a class="btn btn-ghost" href="#tenders">Tender and procurement support</a>
+        </div>
+        <p class="hero-legal"><strong>Global Consultancy Optoins (SMC-Private) Limited.</strong> A diversified multi-sector business and consultancy organisation. Beyond Consultancy. Across Industries. Building Global Opportunities.</p>
+      </div>
+
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="-260 -260 520 520" id="seal">
+          <g class="rose" id="rose"></g>
+          <circle class="ring fade" r="236" stroke-width="1"/>
+          <circle class="ring fade" r="244" stroke-width="0.5"/>
+          <defs><path id="arc" d="M -214 0 A 214 214 0 1 1 214 0 A 214 214 0 1 1 -214 0"/></defs>
+          <text class="fade"><textPath href="#arc" startOffset="0" textLength="1330" lengthAdjust="spacing">Empowering Global Dreams · Empowering Global Dreams ·</textPath></text>
+          <circle class="fade" r="78" fill="#123d31" stroke="#c9a85c" stroke-width="0.8"/>
+          <text class="core fade" text-anchor="middle" y="16">GCO</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="priorities" aria-labelledby="priorities-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="priorities-h">Our two priority practices</h2>
+        <p>Most of our work starts here: helping individuals and families plan a move abroad, and helping companies find, prepare and submit public sector bids.</p>
+      </div>
+
+      <div class="practices">
+        <article class="practice" id="immigration">
+          <p class="tag">Immigration &amp; Global Consultancy</p>
+          <h3>Plan your study, work or visit abroad with a complete, checked file</h3>
+          <p class="lead">We help you choose a realistic route, prepare your documents properly and understand each step before you apply.</p>
+          <ul class="ticks">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Study abroad guidance, admissions and student visa files</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Skilled worker and work permit pathways</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Visit, business and family visa applications</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Document review, attestation guidance and file preparation</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Interview preparation and pre-departure briefing</li>
+          </ul>
+          <p class="more"><a class="link" href="#contact" data-topic="Immigration &amp; Global Consultancy">Ask about your case</a></p>
+        </article>
+
+        <article class="practice practice-tenders" id="tenders">
+          <p class="tag">Government Tenders, EPADS &amp; Procurement</p>
+          <h3>From the tender notice to the signed contract</h3>
+          <p class="lead">We support suppliers and contractors bidding for public sector work, including submissions on EPADS, PPRA's e-procurement system.</p>
+          <ol class="steps">
+            <li><div><b>Find the right tenders</b><span>Monitoring of public tender notices matched to your trade and capacity</span></div></li>
+            <li><div><b>Check eligibility</b><span>Review of qualification criteria, required documents and bid security</span></div></li>
+            <li><div><b>Prepare the bid</b><span>Technical and financial proposals, compliance sheets and supporting documents</span></div></li>
+            <li><div><b>Submit on EPADS</b><span>Vendor profile guidance and online bid submission before the deadline</span></div></li>
+            <li><div><b>Deliver and close</b><span>Contract documentation, supply coordination and reporting after award</span></div></li>
+          </ol>
+          <p class="more"><a class="link" href="#contact" data-topic="Government Tenders &amp; Procurement">Discuss an upcoming tender</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sectors" aria-labelledby="sectors-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sectors-h">Ten more business sectors</h2>
+        <p>Alongside consultancy, GCO takes on commercial work across these sectors. Open any sector to see the services it covers.</p>
+      </div>
+
+      <div class="register" id="register"></div>
+    </div>
+  </section>
+
+  <section class="section about" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="about-grid">
+        <h2 id="about-h">One organisation, working across industries</h2>
+        <div class="prose">
+          <p>Global Consultancy Optoins (SMC-Private) Limited, trading as GCO, is a diversified business and consultancy organisation. Our aim is to give people and companies one dependable partner for opportunities that cross borders and sectors.</p>
+          <p>Today our work ranges from immigration advice for individuals to procurement support for suppliers bidding on government contracts, together with trading, energy, construction, technology and training services. Each engagement is handled with written scope, clear documents and direct communication.</p>
+        </div>
+      </div>
+
+      <div class="vm" id="vision">
+        <article>
+          <h3>Our vision</h3>
+          <p>To be a trusted multi-sector organisation that opens global and local opportunities for individuals, businesses and public institutions.</p>
+        </article>
+        <article>
+          <h3>Our mission</h3>
+          <p>To deliver honest advice and dependable services across consultancy, procurement and commerce, through careful documentation, fair dealing and work completed as agreed.</p>
+        </article>
+      </div>
+
+      <ul class="principles">
+        <li><b>Accuracy</b>Every file and bid is checked against the stated requirements before it is submitted.</li>
+        <li><b>Transparency</b>Scope, fees and timelines are agreed in writing before work begins.</li>
+        <li><b>Compliance</b>We work within the applicable rules, including public procurement regulations.</li>
+        <li><b>Confidentiality</b>Client documents and bid information are kept private.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="activities" aria-labelledby="activities-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="activities-h">Business activities</h2>
+        <p>The kinds of engagements we take on. Project case studies will be added here as clients approve them for publication.</p>
+      </div>
+      <div class="activities">
+        <ul class="act-list">
+          <li><b>Consultancy files</b><span>Immigration, study and visa case preparation for individuals and families</span></li>
+          <li><b>Tender submissions</b><span>Bid preparation and EPADS submissions for goods, works and services</span></li>
+          <li><b>Supply contracts</b><span>Sourcing and delivery of goods to public and private buyers</span></li>
+          <li><b>Solar installations</b><span>System sizing, equipment supply and installation coordination</span></li>
+          <li><b>Trade orders</b><span>Import, export and local trading of commercial goods</span></li>
+          <li><b>Projects and staffing</b><span>Project management, manpower and training for client projects</span></li>
+        </ul>
+        <aside class="note">
+          <h3>Working with a public department or a company?</h3>
+          <p>Send us the tender reference or a short brief. We reply by email with the documents we need and a proposed scope.</p>
+          <p style="margin-top:20px"><a class="link" href="#contact" data-topic="Business enquiry">Send a brief</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-h">Contact GCO</h2>
+        <p class="intro">All enquiries are handled by email. Tell us which service you need and we will reply with next steps.</p>
+        <a class="email-big" href="mailto:info.gcapvt@gmail.com">info.gcapvt@gmail.com</a>
+        <p class="contact-hint">For tenders, include the tender reference and closing date.</p>
+      </div>
+
+      <form id="enquiry" novalidate>
+        <div class="two">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-org">Organisation (optional)</label><input id="f-org" name="org" autocomplete="organization"></div>
+        </div>
+        <div class="field">
+          <label for="f-topic">Service</label>
+          <select id="f-topic" name="topic"></select>
+        </div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <div class="form-foot">
+          <small>Opens your email app with this message filled in</small>
+          <button class="btn btn-gilt" type="submit">Write email</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Global Consultancy Optoins (SMC-Private) Limited</strong><br>GCO. Empowering Global Dreams. &copy; <span id="yr">2026</span></div>
+    <nav aria-label="Footer">
+      <a href="#about">About us</a>
+      <a href="#sectors">Sectors</a>
+      <a href="#vision">Vision &amp; mission</a>
+      <a href="mailto:info.gcapvt@gmail.com">info.gcapvt@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // ----- Sector register -----
+  const sectors = [
+    ["Solar & Renewable Energy", "Solar systems for homes, businesses and institutions",
+      ["Site assessment and system sizing", "On-grid, off-grid and hybrid systems", "Panels, inverters and battery supply", "Installation coordination and after-sales support"]],
+    ["Import, Export & General Trading", "Sourcing and moving goods across borders",
+      ["Product sourcing from local and overseas suppliers", "Import and export documentation", "General order supply to institutions", "Logistics coordination"]],
+    ["Construction & Engineering", "Civil works and engineering services",
+      ["Civil and building works", "Renovation and maintenance contracts", "Material supply for sites", "Engineering coordination and site supervision"]],
+    ["Information Technology", "Software, hardware and IT services",
+      ["Websites and business software", "IT hardware and network supply", "Systems setup and support", "Digital services for organisations"]],
+    ["Education & Professional Training", "Courses and training for individuals and staff",
+      ["Professional and skills training", "Language and test preparation guidance", "Corporate staff training programmes", "Career counselling"]],
+    ["Human Resources & Staffing", "People for projects and organisations",
+      ["Recruitment support for local employers", "Project manpower and contract staffing", "Candidate screening", "HR documentation and policies"]],
+    ["Project Management", "Planning and running projects to schedule",
+      ["Project planning and scheduling", "Cost and progress monitoring", "Vendor and contractor coordination", "Reporting to clients and departments"]],
+    ["Procurement & Supply Chain", "Buying, sourcing and delivery for organisations",
+      ["Supplier identification and comparison", "Purchase and contract administration", "Inventory and delivery coordination", "Procurement compliance support"]],
+    ["Agriculture & Industrial Solutions", "Inputs, equipment and services for farms and industry",
+      ["Agricultural inputs and equipment supply", "Industrial equipment sourcing", "Irrigation and solar pumping solutions", "Technical advisory coordination"]],
+    ["Other Commercial Services", "General services for business and government clients",
+      ["Business setup and documentation guidance", "General order supplies", "Event and logistics support", "Custom commercial requests"]]
+  ];
+  const plus = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+  document.getElementById("register").innerHTML = sectors.map(([name, line, items]) => `
+    <details>
+      <summary><h3>${name.replace(/&/g, "&amp;")}</h3><p>${line}</p><span class="toggle" aria-hidden="true">${plus}</span></summary>
+      <div class="body"><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>
+    </details>`).join("");
+
+  // ----- Service list in the form -----
+  const topics = ["Immigration & Global Consultancy", "Government Tenders & Procurement", ...sectors.map(s => s[0]), "Business enquiry"];
+  const sel = document.getElementById("f-topic");
+  sel.innerHTML = topics.map(t => `<option>${t.replace(/&/g, "&amp;")}</option>`).join("");
+  document.querySelectorAll("[data-topic]").forEach(a => a.addEventListener("click", () => {
+    sel.value = a.dataset.topic.replace("&amp;", "&");
+  }));
+
+  document.getElementById("enquiry").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target;
+    const name = f.name.value.trim(), msg = f.message.value.trim();
+    if (!name || !msg) { (name ? f.message : f.name).focus(); f.reportValidity(); return; }
+    const subject = `${f.topic.value} enquiry from ${name}`;
+    const body = `${msg}\n\nName: ${name}${f.org.value ? "\nOrganisation: " + f.org.value : ""}`;
+    location.href = `mailto:info.gcapvt@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  // ----- Mobile menu -----
+  const btn = document.querySelector(".menu-btn"), nav = document.getElementById("nav");
+  btn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+  nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", false); } });
+
+  // ----- Guilloche rosette, drawn like the security pattern on a passport -----
+  (function () {
+    const g = document.getElementById("rose");
+    const NS = "http://www.w3.org/2000/svg";
+    // Epitrochoid bands at different radii
+    const bands = [
+      { R: 150, r: 6, d: 36, k: 18, copies: 4 },
+      { R: 114, r: 4,  d: 22, k: 24, copies: 3 },
+      { R: 182, r: 6,  d: 18, k: 30, copies: 1 }
+    ];
+    bands.forEach((b, bi) => {
+      for (let c = 0; c < b.copies; c++) {
+        const phase = (Math.PI / b.k) * c;
+        let d = "";
+        const steps = 1400;
+        for (let i = 0; i <= steps; i++) {
+          const t = (i / steps) * Math.PI * 2;
+          const rad = b.R + b.d * Math.sin(b.k * t + phase);
+          const wob = b.r * Math.sin((b.k * 2 + 1) * t);
+          const x = (rad + wob) * Math.cos(t);
+          const y = (rad + wob) * Math.sin(t);
+          d += (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
+        }
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", d + "Z");
+        g.appendChild(p);
+        const len = p.getTotalLength();
+        p.style.setProperty("--len", len);
+        p.style.setProperty("--d", (bi * 0.25 + c * 0.1) + "s");
+      }
+    });
+    // Fine spirograph lines filling the inner field
+    for (let n = 0; n < 3; n++) {
+      let d = "";
+      const R = 96, r = 33 + n * 4, o = 54;
+      const steps = 2400;
+      for (let i = 0; i <= steps; i++) {
+        const t = (i / steps) * Math.PI * 2 * r / gcd(R, r);
+        const x = (R - r) * Math.cos(t) + o * Math.cos(((R - r) / r) * t);
+        const y = (R - r) * Math.sin(t) - o * Math.sin(((R - r) / r) * t);
+        d += (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
+      }
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d);
+      p.setAttribute("opacity", 0.7);
+      g.appendChild(p);
+      p.style.setProperty("--len", p.getTotalLength());
+      p.style.setProperty("--d", (0.6 + n * 0.15) + "s");
+    }
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  })();
+</script>
+</body>
+</html>
