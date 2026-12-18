@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
 <style>
   :root {
     /* Passport green and gilt, on document paper */
@@ -52,7 +53,7 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  html { scroll-padding-top: 80px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
@@ -213,7 +214,8 @@
     transition: background-color 150ms var(--ease), transform 200ms var(--ease);
   }
   .register summary:hover .toggle { background: var(--raised); }
-  .register details[open] .toggle { transform: rotate(45deg); }
+  .register .toggle svg { transition: transform 300ms var(--ease); }
+  .register details[open] .toggle svg { transform: rotate(45deg); }
   .register .body {
     display: grid; grid-template-columns: minmax(220px, 1fr) 1.4fr 32px; gap: 32px;
     padding: 0 0 28px;
@@ -324,6 +326,103 @@
     .principles, .register .body ul, .two { grid-template-columns: 1fr; }
     .act-list li { grid-template-columns: 1fr; gap: 4px; }
   }
+
+  /* =========================================================
+     Motion layer
+     ========================================================= */
+  .site-header { transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+  .site-header.scrolled { background: rgba(11, 42, 34, 0.86); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+  .nav { position: relative; }
+  .nav-ind {
+    position: absolute; left: 0; bottom: 2px; height: 1px; width: 1px;
+    background: var(--gilt); transform-origin: 0 0; opacity: 0;
+    transition: transform 500ms var(--ease), opacity 300ms var(--ease);
+    pointer-events: none;
+  }
+  .nav a.active { color: var(--on-green); }
+
+  .btn-gilt:hover, .btn-ghost:hover { transform: translateY(-1px); }
+  .btn-gilt:active, .btn-ghost:active { transform: scale(0.98); }
+
+  /* Hero background: engraved lines drifting */
+  .hero-waves { position: absolute; inset: 0; pointer-events: none; opacity: 0.09; }
+  .hero-waves svg { width: 200%; height: 100%; }
+  .hero-waves path { fill: none; stroke: var(--gilt); stroke-width: 0.7; }
+  .hero .wrap { position: relative; }
+
+  /* Seal: tilt toward the pointer, counter-rotating layers */
+  .seal { perspective: 1200px; }
+  .seal svg { transform-style: preserve-3d; will-change: transform; }
+  #roseA, #roseB, #ringText { transform-box: view-box; transform-origin: 0 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-waves svg { animation: drift 70s linear infinite; }
+    #roseA { animation: spin 260s linear infinite; }
+    #roseB { animation: spin 200s linear infinite reverse; }
+    #ringText { animation: spin 160s linear infinite; }
+
+    /* Headline rises word by word */
+    .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+    .hero h1 .w > span { display: inline-block; transform: translateY(110%); animation: wordUp 1s var(--ease) forwards; animation-delay: calc(var(--i) * 60ms + 120ms); }
+    .hero-sub, .hero-actions, .hero-legal { opacity: 0; transform: translateY(12px); animation: rise 900ms var(--ease) forwards; }
+    .hero-sub { animation-delay: 700ms; }
+    .hero-actions { animation-delay: 820ms; }
+    .hero-legal { animation-delay: 940ms; }
+
+    /* Scroll reveals */
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); transition-delay: var(--rd, 0ms); }
+    .js .reveal.in { opacity: 1; transform: none; }
+  }
+  @keyframes wordUp { to { transform: none; } }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes drift { to { transform: translateX(-50%); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Visa stamps in the immigration card */
+  .stamps { display: flex; align-items: center; gap: 16px; margin-top: 36px; flex-wrap: wrap; }
+  .stamp { width: 112px; height: 112px; color: var(--green-700); transform: rotate(var(--r)); }
+  .stamp.rect { width: 136px; height: 88px; color: var(--gilt-ink); }
+  .stamp svg { width: 100%; height: 100%; }
+  .stamp text { font-family: var(--display); font-stretch: 125%; font-weight: 600; fill: currentColor; }
+  .stamp .small { font-family: var(--body); font-weight: 500; font-size: 9px; letter-spacing: 0.08em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .stamp { opacity: 0; transform: rotate(var(--r)) scale(1.7); }
+    .js .stamp.in { animation: stamp 520ms cubic-bezier(0.3, 0.7, 0.3, 1) forwards; animation-delay: var(--sd, 0ms); }
+  }
+  @keyframes stamp {
+    0% { opacity: 0; transform: rotate(var(--r)) scale(1.7); }
+    55% { opacity: 0.95; transform: rotate(var(--r)) scale(0.97); }
+    100% { opacity: 0.9; transform: rotate(var(--r)) scale(1); }
+  }
+
+  /* Tender steps: a gilt rail fills as you read */
+  .steps { position: relative; }
+  .steps-rail { position: absolute; left: 16px; top: 32px; bottom: 32px; width: 1px; background: var(--green-line); }
+  .steps-rail i { position: absolute; inset: 0; background: var(--gilt); transform-origin: 0 0; transform: scaleY(var(--p, 0)); }
+  .steps li { position: relative; z-index: 1; }
+  .steps li::before { background: var(--green-800); transition: background-color 400ms var(--ease), color 400ms var(--ease), border-color 400ms var(--ease); }
+  .steps li.lit::before { background: var(--gilt); color: var(--green-900); border-color: var(--gilt); }
+  .steps li b { transition: color 400ms var(--ease); }
+
+  /* Sector register: smooth open */
+  .register details .body { overflow: hidden; }
+  .register summary h3 { transition: transform 400ms var(--ease), color 200ms var(--ease); }
+  .register summary:hover h3 { transform: translateX(6px); color: var(--green-800); }
+
+  /* Email underline sweep */
+  .email-big { border-bottom: 0; background: linear-gradient(var(--gilt), var(--gilt)) 0 100% / 0% 1px no-repeat, linear-gradient(rgba(201,168,92,0.35), rgba(201,168,92,0.35)) 0 100% / 100% 1px no-repeat; transition: background-size 600ms var(--ease); }
+  .email-big:hover { background-size: 100% 1px, 100% 1px; }
+
+  .link { background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat; transition: background-size 400ms var(--ease), text-decoration-color 150ms var(--ease); }
+  .link:hover { text-decoration-color: transparent; background-size: 100% 1px; }
+
+  .form-status { font-size: 14px; color: var(--gilt); min-height: 20px; }
+
+  @media (max-width: 600px) {
+    .stamp { width: 92px; height: 92px; }
+    .stamp.rect { width: 112px; height: 72px; }
+    .hero-waves { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -353,6 +452,7 @@
 
 <main id="main">
   <section class="hero" id="top">
+    <div class="hero-waves" aria-hidden="true"><svg viewBox="0 0 2880 900" preserveAspectRatio="none" id="waves"></svg></div>
     <div class="wrap">
       <div>
         <h1>Consultancy for people going abroad and for organisations bidding at home</h1>
@@ -366,11 +466,11 @@
 
       <div class="seal" aria-hidden="true">
         <svg viewBox="-260 -260 520 520" id="seal">
-          <g class="rose" id="rose"></g>
+          <g class="rose" id="roseA"></g><g class="rose" id="roseB"></g>
           <circle class="ring fade" r="236" stroke-width="1"/>
           <circle class="ring fade" r="244" stroke-width="0.5"/>
           <defs><path id="arc" d="M -214 0 A 214 214 0 1 1 214 0 A 214 214 0 1 1 -214 0"/></defs>
-          <text class="fade"><textPath href="#arc" startOffset="0" textLength="1330" lengthAdjust="spacing">Empowering Global Dreams · Empowering Global Dreams ·</textPath></text>
+          <g id="ringText"><text class="fade"><textPath href="#arc" startOffset="0" textLength="1330" lengthAdjust="spacing">Empowering Global Dreams · Empowering Global Dreams ·</textPath></text></g>
           <circle class="fade" r="78" fill="#123d31" stroke="#c9a85c" stroke-width="0.8"/>
           <text class="core fade" text-anchor="middle" y="16">GCO</text>
         </svg>
@@ -397,6 +497,11 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Document review, attestation guidance and file preparation</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Interview preparation and pre-departure briefing</li>
           </ul>
+          <div class="stamps" aria-hidden="true">
+            <div class="stamp" style="--r:-8deg;--sd:0ms"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="52" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="56" cy="56" r="44" fill="none" stroke="currentColor" stroke-width="1"/><text x="56" y="52" text-anchor="middle" font-size="15">STUDY</text><text x="56" y="70" text-anchor="middle" class="small">GCO FILE</text></svg></div>
+            <div class="stamp rect" style="--r:5deg;--sd:180ms"><svg viewBox="0 0 136 88"><rect x="3" y="3" width="130" height="82" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="10" y="10" width="116" height="68" rx="4" fill="none" stroke="currentColor" stroke-width="1"/><text x="68" y="44" text-anchor="middle" font-size="15">WORK</text><text x="68" y="62" text-anchor="middle" class="small">PERMIT ROUTE</text></svg></div>
+            <div class="stamp" style="--r:-14deg;--sd:360ms"><svg viewBox="0 0 112 112"><path d="M56 4 L104 56 L56 108 L8 56 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M56 16 L92 56 L56 96 L20 56 Z" fill="none" stroke="currentColor" stroke-width="1"/><text x="56" y="56" text-anchor="middle" font-size="13">VISIT</text><text x="56" y="70" text-anchor="middle" class="small">VISA</text></svg></div>
+          </div>
           <p class="more"><a class="link" href="#contact" data-topic="Immigration &amp; Global Consultancy">Ask about your case</a></p>
         </article>
 
@@ -404,7 +509,7 @@
           <p class="tag">Government Tenders, EPADS &amp; Procurement</p>
           <h3>From the tender notice to the signed contract</h3>
           <p class="lead">We support suppliers and contractors bidding for public sector work, including submissions on EPADS, PPRA's e-procurement system.</p>
-          <ol class="steps">
+          <ol class="steps"><span class="steps-rail" aria-hidden="true"><i></i></span>
             <li><div><b>Find the right tenders</b><span>Monitoring of public tender notices matched to your trade and capacity</span></div></li>
             <li><div><b>Check eligibility</b><span>Review of qualification criteria, required documents and bid security</span></div></li>
             <li><div><b>Prepare the bid</b><span>Technical and financial proposals, compliance sheets and supporting documents</span></div></li>
@@ -502,7 +607,7 @@
         </div>
         <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
         <div class="form-foot">
-          <small>Opens your email app with this message filled in</small>
+          <small class="form-status" role="status">Opens your email app with this message filled in</small>
           <button class="btn btn-gilt" type="submit">Write email</button>
         </div>
       </form>
@@ -522,6 +627,7 @@
   </div>
 </footer>
 
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
   // ----- Sector register -----
   const sectors = [
@@ -581,7 +687,7 @@
 
   // ----- Guilloche rosette, drawn like the security pattern on a passport -----
   (function () {
-    const g = document.getElementById("rose");
+    const gA = document.getElementById("roseA"), gB = document.getElementById("roseB"); let pc = 0; const g = { appendChild: el => (pc++ % 2 ? gB : gA).appendChild(el) };
     const NS = "http://www.w3.org/2000/svg";
     // Epitrochoid bands at different radii
     const bands = [
@@ -629,6 +735,131 @@
       p.style.setProperty("--d", (0.6 + n * 0.15) + "s");
     }
     function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  })();
+
+  // =========================================================
+  // Motion layer
+  // =========================================================
+  (function () {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const header = document.querySelector(".site-header");
+
+    // Smooth inertial scroll
+    let lenis = null;
+    if (!reduce && window.Lenis) {
+      lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 4), anchors: { offset: -72 } });
+      const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    } else {
+      document.documentElement.style.scrollBehavior = reduce ? "auto" : "smooth";
+    }
+
+    // Headline split into words
+    const h1 = document.querySelector(".hero h1");
+    h1.setAttribute("aria-label", h1.textContent);
+    h1.innerHTML = h1.textContent.split(" ").map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(" ");
+
+    // Reveal on scroll, staggered among siblings
+    const groups = [".section-head", ".practice", ".register details", ".about-grid > *", ".vm article", ".principles li", ".act-list li", ".note", ".contact-grid > *"];
+    groups.forEach(sel => {
+      const els = document.querySelectorAll(sel);
+      els.forEach((el, i) => { el.classList.add("reveal"); el.style.setProperty("--rd", Math.min(i, 6) * 70 + "ms"); });
+    });
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
+    document.querySelectorAll(".reveal, .stamp").forEach(el => io.observe(el));
+
+    // Nav: active section underline
+    const links = [...document.querySelectorAll(".nav a")];
+    const ind = document.createElement("span"); ind.className = "nav-ind"; nav.appendChild(ind);
+    function moveInd(a) {
+      if (!a || getComputedStyle(nav).flexDirection === "column") { ind.style.opacity = 0; return; }
+      const nb = nav.getBoundingClientRect(), ab = a.getBoundingClientRect();
+      ind.style.opacity = 1;
+      ind.style.transform = `translateX(${ab.left - nb.left + 10}px) scaleX(${ab.width - 20})`;
+    }
+    const targets = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+    // Tender steps rail
+    const steps = document.querySelector(".steps"), rail = steps.querySelector(".steps-rail i"), stepItems = [...steps.querySelectorAll("li")];
+
+    function onScroll() {
+      const y = window.scrollY;
+      header.classList.toggle("scrolled", y > 24);
+
+      // active link: last target whose top passed 35% of the viewport
+      let current = null, best = -Infinity;
+      const line = innerHeight * 0.35;
+      targets.forEach((t, i) => { const top = t.getBoundingClientRect().top; if (top < line && top > best) { best = top; current = links[i]; } });
+      links.forEach(a => a.classList.toggle("active", a === current));
+      moveInd(current);
+
+      const r = steps.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / r.height));
+      rail.style.setProperty("--p", reduce ? 1 : p.toFixed(3));
+      stepItems.forEach((li, i) => li.classList.toggle("lit", reduce || p >= (i + 0.35) / stepItems.length));
+    }
+    if (lenis) lenis.on("scroll", onScroll); else addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    onScroll();
+
+    // Seal tilt toward pointer, eased
+    const seal = document.querySelector(".seal svg");
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    if (!reduce && matchMedia("(pointer: fine)").matches) {
+      document.querySelector(".hero").addEventListener("pointermove", e => {
+        const b = seal.getBoundingClientRect();
+        tx = ((e.clientX - (b.left + b.width / 2)) / innerWidth) * 18;
+        ty = ((e.clientY - (b.top + b.height / 2)) / innerHeight) * -18;
+      });
+      document.querySelector(".hero").addEventListener("pointerleave", () => { tx = ty = 0; });
+      (function loop() {
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+        seal.style.transform = `rotateY(${cx.toFixed(2)}deg) rotateX(${cy.toFixed(2)}deg)`;
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    // Hero background engraving lines
+    const waves = document.getElementById("waves"), NS = "http://www.w3.org/2000/svg";
+    for (let n = 0; n < 14; n++) {
+      let d = "";
+      const base = 120 + n * 50, amp = 26 + (n % 4) * 8, f = 2 + (n % 3);
+      for (let x = 0; x <= 2880; x += 12) {
+        const t = (x / 1440) * Math.PI * 2;
+        const y = base + Math.sin(t * f + n * 0.6) * amp + Math.sin(t * 7 + n) * 6;
+        d += (x ? "L" : "M") + x + " " + y.toFixed(1);
+      }
+      const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); waves.appendChild(p);
+    }
+
+    // Sector register: animate height on open and close
+    document.querySelectorAll(".register details").forEach(det => {
+      const sum = det.querySelector("summary"), body = det.querySelector(".body");
+      let anim = null;
+      sum.addEventListener("click", e => {
+        if (reduce) return;
+        e.preventDefault();
+        if (anim) anim.cancel();
+        if (!det.open) {
+          det.open = true;
+          const h = body.offsetHeight;
+          anim = body.animate([{ height: "0px", opacity: 0 }, { height: h + "px", opacity: 1 }], { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+        } else {
+          const h = body.offsetHeight;
+          anim = body.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+          anim.onfinish = () => { det.open = false; };
+        }
+        anim.addEventListener("finish", () => { anim = null; });
+      });
+    });
+
+    // Form feedback
+    document.getElementById("enquiry").addEventListener("submit", e => {
+      const f = e.target;
+      if (f.name.value.trim() && f.message.value.trim()) document.querySelector(".form-status").textContent = "Email draft opened in your email app";
+    });
   })();
 </script>
 </body>
