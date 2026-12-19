@@ -53,7 +53,8 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-padding-top: 80px; }
+  html { scroll-padding-top: 80px; -webkit-tap-highlight-color: transparent; }
+  a, button, summary, label, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
@@ -233,10 +234,6 @@
   .register .body ul { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
   .register .body li { font-size: 15px; line-height: 24px; padding-left: 16px; position: relative; color: var(--ink); }
   .register .body li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 1px; background: var(--cyan-ink); }
-  @media (prefers-reduced-motion: no-preference) {
-    .register details[open] .body { animation: open 260ms var(--ease); }
-  }
-  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
 
   /* ---------- About / vision ---------- */
   .about { background: var(--sheet); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -413,7 +410,7 @@
   /* Tender card: blueprint grid, drifting light, rail head, step ripples */
   .practice-tenders { position: relative; overflow: hidden; isolation: isolate; }
   .practice-tenders::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    content: ""; position: absolute; inset: -32px 0 0 -32px; z-index: -1; pointer-events: none;
     background-image: linear-gradient(rgba(150,195,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(150,195,255,0.07) 1px, transparent 1px);
     background-size: 32px 32px;
     -webkit-mask-image: radial-gradient(120% 80% at 100% 0%, #000 10%, transparent 70%);
@@ -442,12 +439,15 @@
     .js .steps li:not(.lit) > div { opacity: 0.45; transform: translateX(-6px); }
     .steps li.lit::after { animation: ping 900ms var(--ease) 1; }
   }
-  @keyframes gridDrift { to { background-position: 32px 32px; } }
+  @keyframes gridDrift { to { transform: translate(32px, 32px); } }
+  .paused *, .paused::before, .paused::after { animation-play-state: paused !important; }
   @keyframes glowDrift { 0% { transform: translate(0, 0); } 50% { transform: translate(-45%, 60%); } 100% { transform: translate(-90%, 130%); } }
   @keyframes ping { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
 
   /* Sector register: smooth open */
   .register details .body { overflow: hidden; }
+  .register details.anim { overflow: hidden; will-change: height; }
+  .register details.anim .body > ul { will-change: transform, opacity; }
   .register summary h3 { transition: transform 400ms var(--ease), color 200ms var(--ease); }
   .register summary:hover h3 { transform: translateX(6px); color: var(--navy-800); }
 
@@ -507,7 +507,7 @@
 
   @media (max-width: 600px) {
     .site-header .wrap { height: 60px; gap: 16px; }
-    .nav, .nav.open { top: 60px; max-height: calc(100svh - 60px); overflow-y: auto; }
+    .nav, .nav.open { top: 60px; max-height: calc(100svh - 60px); overflow-y: auto; overscroll-behavior: contain; }
     .scrim { inset: 60px 0 0; }
     .brand-mark { font-size: 16px; padding: 7px 9px; }
     .hero h1 { font-size: clamp(32px, 9.4vw, 38px); }
@@ -808,7 +808,9 @@
     scrim.classList.toggle("on", open);
     btn.setAttribute("aria-expanded", open);
     btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    document.body.style.overflow = open ? "hidden" : "";
+    // Lock the viewport, not <body>: overflow on body (with Lenis clipping <html>) turns body into the
+    // scroll container and the sticky header jumps back to the page top, off screen.
+    document.documentElement.style.overflow = open ? "hidden" : "";
     if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
   }
   btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
@@ -943,17 +945,20 @@
     const seal = document.querySelector(".seal svg");
     let tx = 0, ty = 0, cx = 0, cy = 0;
     if (!reduce && matchMedia("(pointer: fine)").matches) {
+      let running = false;
+      const loop = () => {
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+        seal.style.transform = `rotateY(${cx.toFixed(2)}deg) rotateX(${cy.toFixed(2)}deg)`;
+        if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.02) requestAnimationFrame(loop); else running = false;
+      };
+      const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
       document.querySelector(".hero").addEventListener("pointermove", e => {
         const b = seal.getBoundingClientRect();
         tx = ((e.clientX - (b.left + b.width / 2)) / innerWidth) * 18;
         ty = ((e.clientY - (b.top + b.height / 2)) / innerHeight) * -18;
+        kick();
       });
-      document.querySelector(".hero").addEventListener("pointerleave", () => { tx = ty = 0; });
-      (function loop() {
-        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
-        seal.style.transform = `rotateY(${cx.toFixed(2)}deg) rotateX(${cy.toFixed(2)}deg)`;
-        requestAnimationFrame(loop);
-      })();
+      document.querySelector(".hero").addEventListener("pointerleave", () => { tx = ty = 0; kick(); });
     }
 
     // Hero background engraving lines
@@ -969,26 +974,40 @@
       const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); waves.appendChild(p);
     }
 
-    // Sector register: animate height on open and close
+    // Sector register: animate the <details> box itself from summary height to full height.
+    // (Animating the inner .body does nothing in browsers that keep closed content laid out.)
     document.querySelectorAll(".register details").forEach(det => {
-      const sum = det.querySelector("summary"), body = det.querySelector(".body");
-      let anim = null;
+      const sum = det.querySelector("summary"), list = det.querySelector(".body ul");
+      const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+      let anims = [];
+      const stop = () => { anims.forEach(a => a.cancel()); anims = []; det.classList.remove("anim"); };
       sum.addEventListener("click", e => {
         if (reduce) return;
         e.preventDefault();
-        if (anim) anim.cancel();
-        if (!det.open) {
-          det.open = true;
-          const h = body.offsetHeight;
-          anim = body.animate([{ height: "0px", opacity: 0 }, { height: h + "px", opacity: 1 }], { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-        } else {
-          const h = body.offsetHeight;
-          anim = body.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-          anim.onfinish = () => { det.open = false; };
-        }
-        anim.addEventListener("finish", () => { anim = null; });
+        const from = det.getBoundingClientRect().height; // current height, also mid-animation
+        const closing = det.open && !det.classList.contains("closing");
+        stop();
+        det.open = true;
+        det.classList.toggle("closing", closing);
+        const border = det.offsetHeight - det.clientHeight;
+        const to = closing ? sum.offsetHeight + border : det.offsetHeight;
+        const dur = closing ? 300 : 440;
+        det.classList.add("anim");
+        anims = [
+          det.animate([{ height: from + "px" }, { height: to + "px" }], { duration: dur, easing: ease }),
+          list.animate(closing ? [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-6px)" }]
+                               : [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: dur, easing: ease, fill: "both" })
+        ];
+        anims[0].onfinish = () => {
+          if (closing) { det.open = false; det.classList.remove("closing"); }
+          stop();
+        };
       });
     });
+
+    // Pause decorative loops while they are off screen
+    const pauseIO = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle("paused", !en.isIntersecting)), { rootMargin: "100px" });
+    document.querySelectorAll(".hero, .practice-tenders").forEach(el => pauseIO.observe(el));
 
     // Form feedback
     document.getElementById("enquiry").addEventListener("submit", e => {
