@@ -143,7 +143,11 @@
 
   .seal { position: relative; justify-self: center; width: min(520px, 100%); aspect-ratio: 1; }
   .seal svg { width: 100%; height: 100%; overflow: visible; }
-  .seal .rose path { fill: none; stroke: var(--cyan); stroke-width: 0.5; }
+  .seal .rose path { fill: none; stroke: var(--cyan); stroke-width: 0.75; stroke-linecap: round; }
+  .seal #globe path { stroke: var(--on-navy-2); stroke-width: 0.6; opacity: 0.45; }
+  .seal #roseB path { stroke-width: 1; opacity: 0.7; }
+  .seal .node { fill: var(--cyan); }
+  .seal .node-halo { fill: var(--cyan); opacity: 0.18; }
   .seal .ring { fill: none; stroke: var(--cyan); }
   .seal text { fill: var(--cyan); font-family: var(--display); font-stretch: 125%; font-size: 15px; letter-spacing: 0.32em; }
   .seal .core { font-family: var(--display); font-stretch: 125%; font-weight: 600; font-size: 46px; fill: var(--cyan); letter-spacing: 0.04em; }
@@ -152,9 +156,13 @@
   @media (prefers-reduced-motion: no-preference) {
     .seal .rose path { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 2.4s var(--ease) forwards; animation-delay: var(--d, 0s); }
     .seal .fade { opacity: 0; animation: fade 600ms var(--ease) 1.4s forwards; }
+    .seal .node, .seal .node-halo { opacity: 0; animation: fade 500ms var(--ease) forwards; animation-delay: var(--d, 1.2s); }
+    .seal .node-halo { animation-name: haloIn, pulse; animation-duration: 500ms, 3.2s; animation-delay: var(--d, 1.2s), calc(var(--d, 1.2s) + 0.5s); animation-iteration-count: 1, infinite; animation-timing-function: var(--ease), ease-in-out; }
   }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @keyframes fade { to { opacity: 1; } }
+  @keyframes haloIn { to { opacity: 0.18; } }
+  @keyframes pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.04; } }
 
   /* ---------- Sections ---------- */
   .section { padding: clamp(72px, 10vw, 120px) 0; }
@@ -375,22 +383,26 @@
   @keyframes drift { to { transform: translateX(-50%); } }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Visa stamps in the immigration card */
-  .stamps { display: flex; align-items: center; gap: 16px; margin-top: 36px; flex-wrap: wrap; }
-  .stamp { width: 112px; height: 112px; color: var(--navy-700); transform: rotate(var(--r)); }
-  .stamp.rect { width: 136px; height: 88px; color: var(--cyan-ink); }
-  .stamp svg { width: 100%; height: 100%; }
-  .stamp text { font-family: var(--display); font-stretch: 125%; font-weight: 600; fill: currentColor; }
-  .stamp .small { font-family: var(--body); font-weight: 500; font-size: 9px; letter-spacing: 0.08em; }
+  /* Service credentials in the immigration card */
+  .stamps { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 36px; }
+  .stamp {
+    display: grid; gap: 12px; align-content: start;
+    padding: 16px 16px 14px 19px; border: 1px solid var(--line); border-radius: 12px;
+    background: linear-gradient(180deg, var(--sheet), var(--paper));
+    position: relative; overflow: hidden;
+  }
+  .stamp::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cyan); }
+  .stamp .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--navy-800); color: var(--cyan); }
+  .stamp .ico svg { width: 18px; height: 18px; }
+  .stamp b { display: block; font-family: var(--display); font-stretch: 125%; font-weight: 600; font-size: 13px; letter-spacing: 0.06em; color: var(--ink); line-height: 1.2; }
+  .stamp small { display: block; font-size: 12px; line-height: 16px; color: var(--ink-3); margin-top: 2px; }
   @media (prefers-reduced-motion: no-preference) {
-    .js .stamp { opacity: 0; transform: rotate(var(--r)) scale(1.7); }
-    .js .stamp.in { animation: stamp 520ms cubic-bezier(0.3, 0.7, 0.3, 1) forwards; animation-delay: var(--sd, 0ms); }
+    .js .stamp { opacity: 0; transform: translateY(10px); }
+    .js .stamp.in { animation: badgeIn 600ms var(--ease) forwards; animation-delay: var(--sd, 0ms); }
+    .js .stamp.in::before { transform-origin: 0 0; animation: badgeBar 700ms var(--ease) both; animation-delay: calc(var(--sd, 0ms) + 200ms); }
   }
-  @keyframes stamp {
-    0% { opacity: 0; transform: rotate(var(--r)) scale(1.7); }
-    55% { opacity: 0.95; transform: rotate(var(--r)) scale(0.97); }
-    100% { opacity: 0.9; transform: rotate(var(--r)) scale(1); }
-  }
+  @keyframes badgeIn { to { opacity: 1; transform: none; } }
+  @keyframes badgeBar { from { transform: scaleY(0); } }
 
   /* Tender steps: a cyan rail fills as you read */
   .steps { position: relative; }
@@ -416,8 +428,6 @@
   .form-status { font-size: 14px; color: var(--cyan); min-height: 20px; }
 
   @media (max-width: 600px) {
-    .stamp { width: 92px; height: 92px; }
-    .stamp.rect { width: 112px; height: 72px; }
     .hero-waves { display: none; }
   }
 
@@ -474,9 +484,8 @@
     .section-head p { font-size: 16px; line-height: 26px; }
     .practice { border-radius: 14px; }
     .practice h3 { font-size: 21px; }
-    .stamps { gap: 10px; flex-wrap: nowrap; margin-top: 28px; }
-    .stamp { width: 84px; height: 84px; }
-    .stamp.rect { width: 104px; height: 68px; }
+    .stamps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+    .stamp { padding: 12px 10px 12px 13px; gap: 10px; }
     .steps li { grid-template-columns: 32px 1fr; gap: 14px; }
     .steps-rail { left: 16px; }
     .register summary { padding: 18px 0; }
@@ -496,8 +505,6 @@
     footer .wrap { flex-direction: column; }
   }
   @media (max-width: 360px) {
-    .stamp { width: 74px; height: 74px; }
-    .stamp.rect { width: 92px; height: 60px; }
   }
 </style>
 </head>
@@ -543,12 +550,13 @@
 
       <div class="seal" aria-hidden="true">
         <svg viewBox="-260 -260 520 520" id="seal">
-          <g class="rose" id="roseA"></g><g class="rose" id="roseB"></g>
+          <g class="rose" id="globe"></g><g class="rose" id="roseA"></g><g class="rose" id="roseB"></g>
           <circle class="ring fade" r="236" stroke-width="1"/>
           <circle class="ring fade" r="244" stroke-width="0.5"/>
           <defs><path id="arc" d="M -214 0 A 214 214 0 1 1 214 0 A 214 214 0 1 1 -214 0"/></defs>
           <g id="ringText"><text class="fade"><textPath href="#arc" startOffset="0" textLength="1330" lengthAdjust="spacing">Empowering Global Dreams · Empowering Global Dreams ·</textPath></text></g>
-          <circle class="fade" r="78" fill="#0f2747" stroke="#22c7e8" stroke-width="0.8"/>
+          <circle class="fade" r="78" fill="#0a1a33" stroke="#22c7e8" stroke-width="1"/>
+          <circle class="fade" r="70" fill="none" stroke="#22c7e8" stroke-width="0.5" opacity="0.4"/>
           <text class="core fade" text-anchor="middle" y="16">GCO</text>
         </svg>
       </div>
@@ -575,9 +583,9 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Interview preparation and pre-departure briefing</li>
           </ul>
           <div class="stamps" aria-hidden="true">
-            <div class="stamp" style="--r:-8deg;--sd:0ms"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="52" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="56" cy="56" r="44" fill="none" stroke="currentColor" stroke-width="1"/><text x="56" y="52" text-anchor="middle" font-size="15">STUDY</text><text x="56" y="70" text-anchor="middle" class="small">GCO FILE</text></svg></div>
-            <div class="stamp rect" style="--r:5deg;--sd:180ms"><svg viewBox="0 0 136 88"><rect x="3" y="3" width="130" height="82" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="10" y="10" width="116" height="68" rx="4" fill="none" stroke="currentColor" stroke-width="1"/><text x="68" y="44" text-anchor="middle" font-size="15">WORK</text><text x="68" y="62" text-anchor="middle" class="small">PERMIT ROUTE</text></svg></div>
-            <div class="stamp" style="--r:-14deg;--sd:360ms"><svg viewBox="0 0 112 112"><path d="M56 4 L104 56 L56 108 L8 56 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M56 16 L92 56 L56 96 L20 56 Z" fill="none" stroke="currentColor" stroke-width="1"/><text x="56" y="56" text-anchor="middle" font-size="13">VISIT</text><text x="56" y="70" text-anchor="middle" class="small">VISA</text></svg></div>
+            <div class="stamp" style="--sd:0ms"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span><b>STUDY</b><small>Admissions file</small></span></div>
+            <div class="stamp" style="--sd:120ms"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><span><b>WORK</b><small>Permit route</small></span></div>
+            <div class="stamp" style="--sd:240ms"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></svg></span><span><b>VISIT</b><small>Visa file</small></span></div>
           </div>
           <p class="more"><a class="link" href="#contact" data-topic="Immigration &amp; Global Consultancy">Ask about your case</a></p>
         </article>
@@ -771,56 +779,59 @@
   nav.addEventListener("click", e => { if (e.target.tagName === "A") setMenu(false); });
   matchMedia("(min-width: 1181px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
 
-  // ----- Guilloche rosette, drawn like the security pattern on a passport -----
+  // ----- Corporate emblem: wireframe globe, orbiting network, precision tick ring -----
   (function () {
-    const gA = document.getElementById("roseA"), gB = document.getElementById("roseB"); let pc = 0; const g = { appendChild: el => (pc++ % 2 ? gB : gA).appendChild(el) };
     const NS = "http://www.w3.org/2000/svg";
-    // Epitrochoid bands at different radii
-    const bands = [
-      { R: 150, r: 6, d: 36, k: 18, copies: 4 },
-      { R: 114, r: 4,  d: 22, k: 24, copies: 3 },
-      { R: 182, r: 6,  d: 18, k: 30, copies: 1 }
-    ];
-    bands.forEach((b, bi) => {
-      for (let c = 0; c < b.copies; c++) {
-        const phase = (Math.PI / b.k) * c;
-        let d = "";
-        const steps = 1400;
-        for (let i = 0; i <= steps; i++) {
-          const t = (i / steps) * Math.PI * 2;
-          const rad = b.R + b.d * Math.sin(b.k * t + phase);
-          const wob = b.r * Math.sin((b.k * 2 + 1) * t);
-          const x = (rad + wob) * Math.cos(t);
-          const y = (rad + wob) * Math.sin(t);
-          d += (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
-        }
-        const p = document.createElementNS(NS, "path");
-        p.setAttribute("d", d + "Z");
-        g.appendChild(p);
-        const len = p.getTotalLength();
-        p.style.setProperty("--len", len);
-        p.style.setProperty("--d", (bi * 0.25 + c * 0.1) + "s");
-      }
-    });
-    // Fine spirograph lines filling the inner field
-    for (let n = 0; n < 3; n++) {
-      let d = "";
-      const R = 96, r = 33 + n * 4, o = 54;
-      const steps = 2400;
-      for (let i = 0; i <= steps; i++) {
-        const t = (i / steps) * Math.PI * 2 * r / gcd(R, r);
-        const x = (R - r) * Math.cos(t) + o * Math.cos(((R - r) / r) * t);
-        const y = (R - r) * Math.sin(t) - o * Math.sin(((R - r) / r) * t);
-        d += (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
-      }
+    const globe = document.getElementById("globe"), orbits = document.getElementById("roseA"), ticks = document.getElementById("roseB");
+    const add = (parent, d, delay) => {
       const p = document.createElementNS(NS, "path");
-      p.setAttribute("d", d);
-      p.setAttribute("opacity", 0.7);
-      g.appendChild(p);
-      p.style.setProperty("--len", p.getTotalLength());
-      p.style.setProperty("--d", (0.6 + n * 0.15) + "s");
+      p.setAttribute("d", d); parent.appendChild(p);
+      p.style.setProperty("--len", Math.ceil(p.getTotalLength()) + 1);
+      p.style.setProperty("--d", delay + "s");
+      return p;
+    };
+    const ellipse = (rx, ry, rot) => {
+      const a = rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); let d = "";
+      for (let i = 0; i <= 180; i++) {
+        const t = (i / 180) * Math.PI * 2, x = rx * Math.cos(t), y = ry * Math.sin(t);
+        d += (i ? "L" : "M") + (x * c - y * s).toFixed(2) + " " + (x * s + y * c).toFixed(2);
+      }
+      return d + "Z";
+    };
+
+    // Globe: outline, meridians and parallels
+    const G = 150;
+    add(globe, ellipse(G, G, 0), 0);
+    [0.5, 0.866].forEach((k, i) => add(globe, ellipse(G * k, G, 0), 0.1 + i * 0.1));
+    add(globe, `M0 ${-G}L0 ${G}`, 0.1);
+    [-0.75, -0.4, 0, 0.4, 0.75].forEach((k, i) => {
+      const y = G * k, hw = Math.sqrt(G * G - y * y);
+      add(globe, `M${(-hw).toFixed(2)} ${y.toFixed(2)}L${hw.toFixed(2)} ${y.toFixed(2)}`, 0.2 + i * 0.06);
+    });
+
+    // Orbits with network nodes
+    const RX = 186, RY = 62;
+    [-30, 30, 90].forEach((rot, oi) => {
+      add(orbits, ellipse(RX, RY, rot), 0.4 + oi * 0.2);
+      const a = rot * Math.PI / 180;
+      [0.3 + oi * 0.9, 2.4 + oi * 0.7, 4.3 + oi * 0.5].forEach((t, ni) => {
+        const x = RX * Math.cos(t), y = RY * Math.sin(t);
+        const cx = x * Math.cos(a) - y * Math.sin(a), cy = x * Math.sin(a) + y * Math.cos(a);
+        [["node-halo", 9], ["node", 3.2]].forEach(([cls, r]) => {
+          const c = document.createElementNS(NS, "circle");
+          c.setAttribute("cx", cx.toFixed(2)); c.setAttribute("cy", cy.toFixed(2)); c.setAttribute("r", r);
+          c.setAttribute("class", cls); c.style.setProperty("--d", (1.4 + oi * 0.15 + ni * 0.08) + "s");
+          orbits.appendChild(c);
+        });
+      });
+    });
+
+    // Precision tick ring
+    for (let i = 0; i < 120; i++) {
+      const t = (i / 120) * Math.PI * 2, major = i % 10 === 0;
+      const r1 = major ? 194 : 200, r2 = 206;
+      add(ticks, `M${(r1 * Math.cos(t)).toFixed(2)} ${(r1 * Math.sin(t)).toFixed(2)}L${(r2 * Math.cos(t)).toFixed(2)} ${(r2 * Math.sin(t)).toFixed(2)}`, 0.8 + (i / 120) * 0.6);
     }
-    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
   })();
 
   // =========================================================
