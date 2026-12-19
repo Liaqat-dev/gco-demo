@@ -493,6 +493,37 @@
     .nav a.active { color: var(--cyan); }
     .nav .nav-mail { display: block; border-bottom: 0; margin-top: 12px; color: var(--cyan); font-size: 15px; }
     .nav-ind { display: none; }
+
+    /* Expand / collapse: panel unfolds from the header, cyan edge draws in, links cascade */
+    .nav::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, var(--cyan), rgba(34,199,232,0.15));
+      transform: scaleX(0); transform-origin: 0 0; pointer-events: none;
+    }
+    .nav.open::before { transform: scaleX(1); }
+    @media (prefers-reduced-motion: no-preference) {
+      .nav, .nav.open { clip-path: inset(0 0 100% 0); }
+      .nav {
+        transition: clip-path 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 220ms var(--ease) 60ms, transform 300ms var(--ease), visibility 0s linear 300ms;
+      }
+      .nav.open {
+        clip-path: inset(0 0 -60px 0); /* negative bottom keeps the drop shadow visible */
+        transition: clip-path 520ms var(--ease), opacity 200ms var(--ease), transform 520ms var(--ease), visibility 0s;
+      }
+      .nav::before { transition: transform 260ms var(--ease); }
+      .nav.open::before { transition: transform 700ms var(--ease) 120ms; }
+      .nav a {
+        opacity: 0; transform: translateY(-10px);
+        transition: opacity 180ms var(--ease), transform 220ms var(--ease), color 150ms var(--ease);
+      }
+      .nav.open a {
+        opacity: 1; transform: none;
+        transition: opacity 420ms var(--ease), transform 520ms var(--ease), color 150ms var(--ease);
+        transition-delay: calc(var(--i, 0) * 45ms + 110ms), calc(var(--i, 0) * 45ms + 110ms), 0s;
+      }
+      .scrim { backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); transition: opacity 300ms var(--ease), backdrop-filter 300ms var(--ease), -webkit-backdrop-filter 300ms var(--ease); }
+      .scrim.on { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+    }
   }
 
   @media (max-width: 900px) {
@@ -803,6 +834,7 @@
   // ----- Mobile menu -----
   const btn = document.querySelector(".menu-btn"), nav = document.getElementById("nav");
   const scrim = document.createElement("div"); scrim.className = "scrim"; document.body.appendChild(scrim);
+  nav.querySelectorAll("a").forEach((a, i) => a.style.setProperty("--i", i)); // cascade order
   function setMenu(open) {
     nav.classList.toggle("open", open);
     scrim.classList.toggle("on", open);
