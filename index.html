@@ -113,7 +113,7 @@
   .btn-ghost { background: transparent; color: var(--on-navy); border: 1px solid rgba(243,247,252,0.28); }
   .btn-ghost:hover { border-color: var(--on-navy); }
   .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
-  .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--navy-line); color: var(--on-navy); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; }
+  .menu-btn { display: none; margin-left: auto; background: none; border: 0; padding: 0; color: var(--on-navy); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; }
 
   /* ---------- Hero: the passport cover ---------- */
   .hero {
@@ -220,11 +220,10 @@
   .register summary h3 { font-size: 19px; line-height: 1.25; font-stretch: 112%; }
   .register summary p { color: var(--ink-2); font-size: 15px; line-height: 24px; }
   .register .toggle {
-    width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line);
+    width: 32px; height: 32px; border-radius: 8px; border: 0;
     display: grid; place-items: center; color: var(--ink-2);
     transition: background-color 150ms var(--ease), transform 200ms var(--ease);
   }
-  .register summary:hover .toggle { background: var(--raised); }
   .register .toggle svg { transition: transform 300ms var(--ease); }
   .register details[open] .toggle svg { transform: rotate(45deg); }
   .register .body {
