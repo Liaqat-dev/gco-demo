@@ -408,6 +408,43 @@
   .steps li::before { background: var(--navy-800); transition: background-color 400ms var(--ease), color 400ms var(--ease), border-color 400ms var(--ease); }
   .steps li.lit::before { background: var(--cyan); color: var(--navy-900); border-color: var(--cyan); }
   .steps li b { transition: color 400ms var(--ease); }
+  .steps li.lit::before { box-shadow: 0 0 0 4px rgba(34,199,232,0.14); }
+
+  /* Tender card: blueprint grid, drifting light, rail head, step ripples */
+  .practice-tenders { position: relative; overflow: hidden; isolation: isolate; }
+  .practice-tenders::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(rgba(150,195,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(150,195,255,0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(120% 80% at 100% 0%, #000 10%, transparent 70%);
+            mask-image: radial-gradient(120% 80% at 100% 0%, #000 10%, transparent 70%);
+  }
+  .practice-tenders::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    width: 70%; aspect-ratio: 1; left: 50%; top: -20%;
+    background: radial-gradient(closest-side, rgba(34,199,232,0.16), transparent);
+  }
+  .steps-rail::after {
+    content: ""; position: absolute; left: -3px; top: calc(var(--p, 0) * 100%);
+    width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(34,199,232,0.18), 0 0 18px rgba(34,199,232,0.9);
+  }
+  .steps li::after {
+    content: ""; position: absolute; left: 0; top: 16px; width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--cyan); opacity: 0; pointer-events: none;
+  }
+  .practice-tenders .link::after { content: "\2192"; display: inline-block; margin-left: 8px; transition: transform 250ms var(--ease); }
+  .practice-tenders .link:hover::after { transform: translateX(4px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .practice-tenders::before { animation: gridDrift 24s linear infinite; }
+    .practice-tenders::after { animation: glowDrift 16s ease-in-out infinite alternate; }
+    .steps li > div { transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+    .js .steps li:not(.lit) > div { opacity: 0.45; transform: translateX(-6px); }
+    .steps li.lit::after { animation: ping 900ms var(--ease) 1; }
+  }
+  @keyframes gridDrift { to { background-position: 32px 32px; } }
+  @keyframes glowDrift { 0% { transform: translate(0, 0); } 50% { transform: translate(-45%, 60%); } 100% { transform: translate(-90%, 130%); } }
+  @keyframes ping { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
 
   /* Sector register: smooth open */
   .register details .body { overflow: hidden; }
@@ -869,7 +906,7 @@
     document.querySelectorAll(".reveal, .stamp").forEach(el => io.observe(el));
 
     // Nav: active section underline
-    const links = [...document.querySelectorAll(".nav a")];
+    const links = [...document.querySelectorAll('.nav a[href^="#"]')];
     const ind = document.createElement("span"); ind.className = "nav-ind"; nav.appendChild(ind);
     function moveInd(a) {
       if (!a || getComputedStyle(nav).flexDirection === "column") { ind.style.opacity = 0; return; }
@@ -880,7 +917,7 @@
     const targets = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
 
     // Tender steps rail
-    const steps = document.querySelector(".steps"), rail = steps.querySelector(".steps-rail i"), stepItems = [...steps.querySelectorAll("li")];
+    const steps = document.querySelector(".steps"), rail = steps.querySelector(".steps-rail"), stepItems = [...steps.querySelectorAll("li")];
 
     function onScroll() {
       const y = window.scrollY;
